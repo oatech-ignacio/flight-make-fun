@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102c36">
+  <title>SKYHAVEN · Golden Coast Flyer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles/game.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <canvas id="view" aria-label="Skyhaven flight simulator"></canvas>
+  <canvas id="hud" aria-label="Flight instruments and navigation"></canvas>
+  <div id="brand"><b>SKYHAVEN</b><span>GOLDEN COAST FLYER</span></div>
+  <div id="mission"><span class="eyebrow">FLIGHT OPERATIONS / GOLDEN COAST</span><h2 id="objective"></h2><p id="brief"></p></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="help">↑↓ PITCH &nbsp; ←→ BANK &nbsp; W/S POWER &nbsp; F FLAPS &nbsp; G GEAR &nbsp; C CAMERA &nbsp; M CHART &nbsp; P PAUSE</div>
+  <main id="menu" class="overlay"></main>
+  <section id="pause" class="overlay hidden"></section>
+  <section id="debrief" class="overlay hidden"></section>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+import { terrainHeight, valleyCenter, AIRFIELD, MOUNTAIN_STRIP } from '../world/terrainHeight.js';
+
+export function valleyRoute(count = 8) {
+  return Array.from({ length: count }, (_, i) => { const z = -480 - i * 310, x = valleyCenter(z); return { x, y: terrainHeight(x, z) + 155 + i * 3, z, radius: 43 }; });
+}
+export const MISSIONS = [
+  { id: 'solo', name: 'First Solo', tag: 'TRAINING', kind: 'takeoff', difficulty: '01 / LEARN', description: 'Power up, rotate at 50 knots, and climb 400 feet above the coast.', objective: 'Mission 1: First Solo — take off and climb to 500 ft', fuel: 100, gold: 70, silver: 110, start: 'ground', route: [] },
+  { id: 'valley', name: 'Emerald Gates', tag: 'RING COURSE', kind: 'rings', difficulty: '02 / FLOW', description: 'Eight gates follow the river. Keep your energy through the bends.', objective: 'Mission 2: Emerald Gates — follow the river through 8 gates', fuel: 64, gold: 92, silver: 125, start: 'valley', route: valleyRoute() },
+  { id: 'harbour', name: 'Harbour Approach', tag: 'PRECISION LANDING', kind: 'landing', difficulty: '03 / PRECISION', description: 'The evening traffic has cleared. Bring the Aster home to runway 27.', objective: 'Mission 3: Harbour Approach — land on runway 27', fuel: 38, gold: 85, silver: 65, start: 'approach', field: AIRFIELD, route: [] },
+  { id: 'cargo', name: 'Highland Courier', tag: 'CARGO DELIVERY', kind: 'cargo', difficulty: '04 / ENDURANCE', description: 'Deliver urgent supplies to the alpine strip. Twenty-two percent fuel: manage your reserve.', objective: 'Mission 4: Highland Courier — deliver to Summit Strip 27', fuel: 22, gold: 80, silver: 58, start: 'cargo', field: MOUNTAIN_STRIP, route: [] },
+  { id: 'beacon', name: 'Keeper of the Light', tag: 'SIGHTSEEING', kind: 'tour', difficulty: '05 / EXPLORE', description: 'Visit the copper lighthouse, then return to Golden Coast. Watch the fuel reserve.', objective: 'Mission 5: Keeper of the Light — pass the lighthouse, then return', fuel: 32, gold: 85, silver: 60, start: 'coast', field: AIRFIELD, route: [{ x: -1410, y: terrainHeight(-1410, -160) + 125, z: -160, radius: 95 }] },
+  { id: 'storm', name: 'Weather Window', tag: 'CROSSWIND LANDING', kind: 'landing', difficulty: '06 / CHALLENGE', description: 'A squall is crossing the bay. Counter the gusts and settle on the centreline.', objective: 'Mission 6: Weather Window — land with a 12 kt crosswind', fuel: 31, gold: 80, silver: 58, start: 'approach', field: AIRFIELD, weather: { storm: true, crosswind: 6 }, route: [] },
+  { id: 'race', name: 'The Alpine Ribbon', tag: 'TIME TRIAL', kind: 'race', difficulty: '07 / PUSH', description: 'Ten gates, one clock. Trade altitude for speed; overspeed damages the airframe.', objective: 'Mission 7: The Alpine Ribbon — race the 10-gate route', fuel: 43, gold: 106, silver: 145, start: 'valley', route: valleyRoute(10) },
+  { id: 'free', name: 'An Open Horizon', tag: 'FREE FLIGHT', kind: 'free', difficulty: '08 / WANDER', description: 'No clock to beat. Explore the harbour, snowfields, beaches and river valley.', objective: 'Free Flight — the Golden Coast is yours', fuel: 100, start: 'coast', route: [] },
+];

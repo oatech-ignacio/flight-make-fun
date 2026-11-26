@@ -1,0 +1,15 @@
+import { formatTime } from '../core/math.js';
+
+export function showPause(element, settings, onResume, onChange, onChart) {
+  element.classList.remove('hidden');
+  element.innerHTML = `<div class="modal-card"><span class="eyebrow">SKYHAVEN / FLIGHT PAUSED</span><h1>A moment in the clouds.</h1><p>Your aircraft and mission clock are paused. Tune the feel, then return to your flight.</p><label class="setting-row">ENGINE & WIND AUDIO <input type="checkbox" id="audio-setting" ${settings.audio ? 'checked' : ''}></label><label class="setting-row">TRIM ASSISTANCE <input type="checkbox" id="assist-setting" ${settings.assist ? 'checked' : ''}></label><label class="setting-row">CONTROL SENSITIVITY <input type="range" id="sensitivity-setting" min="0.5" max="1.6" step="0.1" value="${settings.sensitivity}"></label><p>Pull up with ↓. Bank with ← →. Add power with W.<br>F flaps · G gear · B brakes · C camera · X mouse flight.<br>In orbit view, drag to look around and scroll to zoom.</p><div class="modal-actions"><button class="primary" id="resume-flight">RESUME FLIGHT ↗</button><button class="secondary" id="pause-chart">MISSION CHART</button></div></div>`;
+  element.querySelector('#resume-flight').onclick = onResume;
+  element.querySelector('#pause-chart').onclick = onChart;
+  for (const id of ['audio', 'assist', 'sensitivity']) element.querySelector(`#${id}-setting`).oninput = e => { settings[id] = id === 'sensitivity' ? Number(e.target.value) : e.target.checked; onChange(); };
+}
+export function showDebrief(element, run, onRetry, onChart) {
+  const r = run.result, l = r.landing;
+  element.classList.remove('hidden');
+  element.innerHTML = `<div class="modal-card"><span class="eyebrow">SKYHAVEN / SORTIE DEBRIEF</span><span class="debrief-medal">${r.success ? '◆' : '◇'}</span><h1>${r.success ? 'A flight to remember.' : 'Every pilot learns.'}</h1><p>${r.reason}</p><div class="debrief-score">${r.score}<small> / 100 &nbsp; ${r.medal === 'none' ? 'NO MEDAL' : r.medal.toUpperCase() + ' WINGS'}</small></div><div class="score-row"><span>SORTIE</span><b>${run.mission.name}</b></div><div class="score-row"><span>ELAPSED</span><b>${formatTime(r.elapsed)}</b></div>${l ? `<div class="score-row"><span>TOUCHDOWN SINK</span><b>${l.sink.toFixed(2)} M/S</b></div><div class="score-row"><span>CENTRELINE OFFSET</span><b>${l.centreline < 999 ? l.centreline.toFixed(1) + ' M' : 'OFF FIELD'}</b></div><div class="score-row"><span>HEADING ERROR</span><b>${(l.headingError * 180 / Math.PI).toFixed(1)}°</b></div>` : `<div class="score-row"><span>GATES CLEARED</span><b>${run.gate} / ${run.mission.route.length}</b></div>`}<div class="score-row"><span>FUEL / AIRFRAME</span><b>${Math.round(r.fuel)}% / ${Math.max(0, Math.round(100 - r.damage))}%</b></div><div class="modal-actions"><button class="primary" id="retry-sortie">FLY AGAIN ↗</button><button class="secondary" id="debrief-chart">MISSION CHART</button></div></div>`;
+  element.querySelector('#retry-sortie').onclick = onRetry; element.querySelector('#debrief-chart').onclick = onChart;
+}
